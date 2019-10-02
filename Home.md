@@ -1,7 +1,10 @@
 資料來源
 http://www.codedata.com.tw/database/mysql-tutorial-basic-query/
 ------------------------------------------------------------------------------------
-
+SQL五大資料格式
+int, string, boolean, date, NULL
+* * *
+ 
 可以select不同資料庫的表格(cmdev資料庫的emp表格)
 SELECT ename FROM cmdev.emp;
 * * * 
