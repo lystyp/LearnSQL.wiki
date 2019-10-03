@@ -4,6 +4,7 @@ http://www.codedata.com.tw/database/mysql-tutorial-4-expression-function/
 
 字串有一大堆function，可以補滿啦，連接字串啦，轉大小寫啦......等等，自己google吧~
 ------------------------------------------
+
 數學function
 ROUND(數字)：四捨五入到整數
 ROUND(數字, 位數)：四捨五入到指定的位數
@@ -15,3 +16,48 @@ POW(數字1, 數字2)、POWER(數字, 數字2)：[數字1]的[數字2]次方
 RAND()：亂數
 SQRT(數字)：[數字]的平方根
 應該不止這些啦~
+------------------------------------------
+
+SQL竟然還有if else 跟case可以用!!!!!
+IF(條件, 運算A, 運算B)
+if條件成立就return運算A，否則retuen 運算B
+
+CASE用法就顧名思義啦~
+CASE
+  WHEN 條件A THEN 運算A
+  WHEN 條件B THEN 運算B
+  WHEN 條件C THEN 運算C
+  ELSE 運算D
+END
+------------------------------------------
+
+NULL相關
+IFNULL(參數, 運算式)：如果[參數]為NULL就傳回[運算式]的值；否則傳回[參數]的值
+ISNULL(參數)：如果[參數]為NULL就傳回TRUE；否則傳回FALSE
+------------------------------------------
+
+算某欄位的全部值平均啦，最大最小啦之類，運算式也可以單純填某個欄位啦
+MAX(運算式)：最大值
+MIN(運算式)：最小值
+SUM(運算式)：合計
+AVG(運算式)：平均
+COUNT(運算式/*/DISTINCT 運算式)：
+   使用「DISTINCT」時，重複的資料不會計算；使用[*]時，計算表格紀錄的數量：使用[運算式]時，計算的數量不會包含「NULL」值
+------------------------------------------
+
+其他函式
+GROUP_CONCAT
+把return的一對堆值，用指定符號連成一個長字串
+GROUP_CONCAT(運算式 SEPARATOR '符號');
+
+GROUP BY
+把表格分群
+SELECT SUM(salary) from cmdev.emp GROUP BY job;
+若沒有GROUP BY的話，return只會有一個值，
+加上GROUP BY job，會先把table根據job切成好幾的小table，再return個別的小table的salary的sum，所以看分幾群就會有幾個值，
+如果是
+SELECT salary from cmdev.emp GROUP BY job;
+就是retuen每個小table的第一個salary
+WITH ROLLUP 搭配GROUP BY使用，這個再google吧~
+
+
