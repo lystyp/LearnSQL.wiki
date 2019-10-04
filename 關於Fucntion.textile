@@ -58,6 +58,20 @@ SELECT SUM(salary) from cmdev.emp GROUP BY job;
 如果是
 SELECT salary from cmdev.emp GROUP BY job;
 就是retuen每個小table的第一個salary
-WITH ROLLUP 搭配GROUP BY使用，這個再google吧~
+WITH ROLLUP 搭配GROUP BY使用，就是在原本的輸出結果多加上，不分群直接用整個table篩選的結果，這個再google吧~
+
+GROUP BY 可以用不只一個欄位來分群，這樣就可以根據多個條件來分超級多群了
+
+GROUP BY在篩選條件時，不能用function，範例如下
+SELECT job, count(*) AS amount from cmdev.emp WHERE job = 'MANAGER' GROUP BY job;
+這個 WHERE job = 'MANAGER'秀出經理的數量有多少，這個沒有問題，
+但如果是
+SELECT job, count(*) AS amount from cmdev.emp WHERE count(*) > 3 GROUP BY job;
+秀出職位人數 > 3的job，就會有問題了，GROUP的WHERE不能用運算式
+要用HAVING!!!!!
+SELECT job, count(*) AS amount from cmdev.emp GROUP BY job HAVING(count(*) > 3);
+------------------------------------------
+
+
 
 
