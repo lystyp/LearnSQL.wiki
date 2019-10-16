@@ -11,10 +11,24 @@ CREATE改成ALTER
 
 刪除資料庫
 DROP DATABASE XXX (IF EXISTSh)
+------------------------------------------------
 
 MySQL有一個系統用的table用來存每一個資料庫的編碼跟排序設定
 SELECT * FROM information_schema.SCHEMATA
+------------------------------------------------
 
 可以看table裡面的每個欄位是存什麼型態的資料
 SHOW COLUMNS FROM [table name]
+------------------------------------------------
+
+建table
+CREATE table table名稱 (
+欄位1 char(10) 屬性1 屬性2 屬性3 ...,
+欄位2 INT(5) 屬性1 屬性2 屬性3 ...,
+) 
+[ENGINE = XXX] 
+[CHARACTER SET = XXX]
+[COLLATE = XXX]
+
+屬性跟最後面的引擎、字元集和COLLATE都可填可不填，不填就只是用預設的而已
 ------------------------------------------------
