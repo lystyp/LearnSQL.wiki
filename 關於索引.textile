@@ -1,0 +1,22 @@
+索引分為主索引鍵(primary key)、唯一索引(unique index)與非唯一索引(non-unique index)三種
+索引可以加快搜尋、刪除、修改的速度
+但新增資料會變久，且每多一個index都會多佔一些空間
+
+建立索引的方式
+CREATE TABLE userinfo (
+    id INT UNSIGNED PRIMARY KEY,
+    `Name` CHAR(10) , 
+    email VARCHAR(20) UNIQUE KEY, 
+    INDEX (`Name`)
+)
+Prinary跟unique index可以在欄位的屬性一併給，也可以在最後面才指令哪個欄位要當index，
+但non-unique的index只能在最後面指定
+ INDEX (`Name` 排序方式)
+這裡還可以加上索引排序的方式，像是由小到大之類的，之後搜尋可以比較快
+---------------------------------------------
+
+索引也可以在table建好之後，事後才用
+ALTER TABLE補加
+或是用CREATE INDEX(primary key不能用這個加)
+
+ALTER TABLE或DROP INDEX也可以刪除索引
