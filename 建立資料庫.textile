@@ -17,4 +17,4 @@ SELECT * FROM information_schema.SCHEMATA
 
 可以看table裡面的每個欄位是存什麼型態的資料
 SHOW COLUMNS FROM [table name]
-
+------------------------------------------------
