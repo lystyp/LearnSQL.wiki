@@ -21,6 +21,8 @@ SELECT * FROM information_schema.SCHEMATA
 SHOW COLUMNS FROM [table name]
 ------------------------------------------------
 
+http://www.codedata.com.tw/database/mysql-tutorial-9-table-index/
+
 建table
 CREATE table table名稱 (
 欄位1 char(10) 屬性1 屬性2 屬性3 ...,
@@ -30,5 +32,38 @@ CREATE table table名稱 (
 [CHARACTER SET = XXX]
 [COLLATE = XXX]
 
-屬性跟最後面的引擎、字元集和COLLATE都可填可不填，不填就只是用預設的而已
+屬性跟最後面的引擎、字元集和COLLATE都可填可不填，不填就只是用預設的而已，
+每個欄位都可以設定自己的CHARACTER SET 跟 COLLATE 欸!!!
+然後每種不同的數值型態，都有自己的專屬屬性，
+
+字串
+CHAR或是之類的字串類的欄位，才能設定CHARACTER SET 跟 COLLATE，
+數字
+INT或FLOAT之類的數字類則有像是「UNSIGNED」、「ZEROFILL」與「AUTO_INCREMENT」等屬性可以設定
+日期
+「DEFAULT CURRENT_TIMESTAMP」設定預設值為目前的日期時間。在所有欄位型態中，只有「TIMESTAMP」可以使用「CURRENT_TIMESTAMP」指定預設值；其它的欄位型態，在指定預設值只能是「一個明確的值」
+「ON UPDATE」可以指定在修改紀錄的時候，MySQL自動幫你填入的資料
 ------------------------------------------------
+
+如果想要copy舊table建一個新的table，
+可以直接
+CREATE TABLE table名字 SELECT XXXXXXXXXX
+會直接把SELECT結果直接變新table
+也可以
+CREATE TABLE (欄位1, 欄位2 ......) table名字 SELECT XXXXXXXXXX
+自己先建好欄位再塞資料
+------------------------------------------------
+
+下面的再google詳細吧
+TEMPORARY TABLE
+建立一個使用者依登出就不見的暫時table
+
+ALTER TABLE 
+修改table的屬性
+
+以下指令都接在ALTER TABLE table名稱 後面
+ADD 
+新增欄位
+「CHANGE」可以修改欄位的名稱與定義，「MODIFY」只能修改欄位的定義，不能修改欄位名稱
+DROP
+刪除欄位
