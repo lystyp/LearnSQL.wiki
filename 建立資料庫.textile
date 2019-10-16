@@ -11,6 +11,9 @@ CREATE改成ALTER
 
 刪除資料庫
 DROP DATABASE XXX (IF EXISTSh)
+
+SHOW VARIABLES LIKE ‘datadir’
+顯示資料庫的實體路徑
 ------------------------------------------------
 
 MySQL有一個系統用的table用來存每一個資料庫的編碼跟排序設定
