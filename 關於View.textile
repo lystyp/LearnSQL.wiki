@@ -1,0 +1,4 @@
+可以把常用的查詢存成View，這樣下次只要用View當作一個暫時用表格，就不用每次都打那麼長的指令了，
+但其實View不是真的有暫存一個table，每次用view，他應該還是去原表格查詢出你要的view，所以也沒有節省到什麼查詢時間
+http://www.codedata.com.tw/database/mysql-tutorial-11-views/
+直接看網站比較快QAQ
