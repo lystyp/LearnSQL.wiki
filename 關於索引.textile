@@ -20,3 +20,10 @@ ALTER TABLE補加
 或是用CREATE INDEX(primary key不能用這個加)
 
 ALTER TABLE或DROP INDEX也可以刪除索引
+----------------------------------------------
+
+AUTO_INCREMENT
+一個表格只能有一個「AUTO_INCREMENT」欄位，而且要為它建立一個索引，而且通常是建立主索引鍵或唯一索引，這樣可以防止重複的編號；不過MySQL也允許你建立可重複的索引
+
+TRUNCATE 
+用這個可以讓AUTO_INCREMENT重置，重新開始算
